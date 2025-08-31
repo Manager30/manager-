@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript OOP Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #1a202c;
+      color: #e2e8f0;
+    }
+    .card {
+      background-color: #2d3748;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+    }
+    pre, code {
+      background-color: #21252d;
+      color: #a0aec0;
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: monospace;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .output {
+      background-color: #2d3748;
+      border: 1px dashed #4a5568;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="p-6 md:p-10">
+
+  <header class="text-center mb-10">
+    <h1 class="text-4xl md:text-5xl font-bold text-white mb-2">JavaScript OOP Concepts</h1>
+    <p class="text-lg text-gray-400">A practical showcase of key object-oriented programming principles.</p>
+  </header>
+
+  <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <!-- Card for Basic Objects -->
+    <div class="card p-6 flex flex-col">
+      <h2 class="text-2xl font-semibold mb-4 text-white">1. Basic Objects</h2>
+      <pre class="mb-4 flex-1 overflow-auto" id="code-objects"></pre>
+      <div class="output p-4 mt-auto">
+        <h3 class="font-medium text-gray-300 mb-2">Output:</h3>
+        <pre class="p-0 bg-transparent text-gray-100" id="output-objects"></pre>
+      </div>
+    </div>
+
+    <!-- Card for Constructor Functions & Prototypes -->
+    <div class="card p-6 flex flex-col">
+      <h2 class="text-2xl font-semibold mb-4 text-white">2. Constructor Functions & Prototypes</h2>
+      <pre class="mb-4 flex-1 overflow-auto" id="code-constructors"></pre>
+      <div class="output p-4 mt-auto">
+        <h3 class="font-medium text-gray-300 mb-2">Output:</h3>
+        <pre class="p-0 bg-transparent text-gray-100" id="output-constructors"></pre>
+      </div>
+    </div>
+
+    <!-- Card for Inheritance -->
+    <div class="card p-6 flex flex-col">
+      <h2 class="text-2xl font-semibold mb-4 text-white">3. Inheritance (ES6 Classes)</h2>
+      <pre class="mb-4 flex-1 overflow-auto" id="code-inheritance"></pre>
+      <div class="output p-4 mt-auto">
+        <h3 class="font-medium text-gray-300 mb-2">Output:</h3>
+        <pre class="p-0 bg-transparent text-gray-100" id="output-inheritance"></pre>
+      </div>
+    </div>
+
+    <!-- Card for Encapsulation -->
+    <div class="card p-6 flex flex-col">
+      <h2 class="text-2xl font-semibold mb-4 text-white">4. Encapsulation</h2>
+      <pre class="mb-4 flex-1 overflow-auto" id="code-encapsulation"></pre>
+      <div class="output p-4 mt-auto">
+        <h3 class="font-medium text-gray-300 mb-2">Output:</h3>
+        <pre class="p-0 bg-transparent text-gray-100" id="output-encapsulation"></pre>
+      </div>
+    </div>
+
+    <!-- Card for Abstraction -->
+    <div class="card p-6 flex flex-col">
+      <h2 class="text-2xl font-semibold mb-4 text-white">5. Abstraction</h2>
+      <pre class="mb-4 flex-1 overflow-auto" id="code-abstraction"></pre>
+      <div class="output p-4 mt-auto">
+        <h3 class="font-medium text-gray-300 mb-2">Output:</h3>
+        <pre class="p-0 bg-transparent text-gray-100" id="output-abstraction"></pre>
+      </div>
+    </div>
+
+    <!-- Card for Polymorphism -->
+    <div class="card p-6 flex flex-col">
+      <h2 class="text-2xl font-semibold mb-4 text-white">6. Polymorphism</h2>
+      <pre class="mb-4 flex-1 overflow-auto" id="code-polymorphism"></pre>
+      <div class="output p-4 mt-auto">
+        <h3 class="font-medium text-gray-300 mb-2">Output:</h3>
+        <pre class="p-0 bg-transparent text-gray-100" id="output-polymorphism"></pre>
+      </div>
+    </div>
+
+    <!-- Card for Static Methods -->
+    <div class="card p-6 flex flex-col">
+      <h2 class="text-2xl font-semibold mb-4 text-white">7. Static Methods</h2>
+      <pre class="mb-4 flex-1 overflow-auto" id="code-static"></pre>
+      <div class="output p-4 mt-auto">
+        <h3 class="font-medium text-gray-300 mb-2">Output:</h3>
+        <pre class="p-0 bg-transparent text-gray-100" id="output-static"></pre>
+      </div>
+    </div>
+    
+    <!-- Card for Getters and Setters -->
+    <div class="card p-6 flex flex-col">
+      <h2 class="text-2xl font-semibold mb-4 text-white">8. Getters and Setters</h2>
+      <pre class="mb-4 flex-1 overflow-auto" id="code-getters-setters"></pre>
+      <div class="output p-4 mt-auto">
+        <h3 class="font-medium text-gray-300 mb-2">Output:</h3>
+        <pre class="p-0 bg-transparent text-gray-100" id="output-getters-setters"></pre>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // A helper function to log output to the correct HTML element
+    function logToPage(message, elementId) {
+      const outputElement = document.getElementById(elementId);
+      if (outputElement) {
+        outputElement.innerHTML += message + '<br>';
+      }
+    }
+
+    // A helper function to display code snippets
+    function displayCode(code, elementId) {
+      const codeElement = document.getElementById(elementId);
+      if (codeElement) {
+        codeElement.textContent = code.trim();
+      }
+    }
+
+    window.onload = function() {
+      // --- Section 1: Basic Objects ---
+      const codeObjects = `
+let car = {
+  make: "Toyota",
+  model: "Camry",
+  year: "2024", 
+  start: function () {
+    return \`\${this.make} car got started in \${this.year}\`
+  }
+};
+logToPage(car.start(), 'output-objects');
+
+let school = {
+  make: "Government",
+  model: "Institution",
+  year: "2003",
+  start: function () {
+    return \`\${this.make} school was founded in \${this.year}\`
+  }
+};
+logToPage(school.start(), 'output-objects');
+
+let social = {
+  make: "WhatsApp",
+  model: "meta",
+  year: "2019",
+  start: function() {
+    return \`\${this.make} social media was launched in \${this.year}\`
+  }
+};
+logToPage(social.start(), 'output-objects');
+
+let bank = {
+  make: "Central",
+  model: "Access Bank",
+  year: "2020",
+  start: function() {
+    return \`\${this.make} bank of nigeria started operating in \${this.year}\`
+  }
+};
+logToPage(bank.start(), 'output-objects');
+      `;
+      displayCode(codeObjects, 'code-objects');
+      
+      let car = { make: "Toyota", model: "Camry", year: "2024", start: function () { return `${this.make} car got started in ${this.year}` }};
+      logToPage(car.start(), 'output-objects');
+      let school = { make: "Government", model: "Institution", year: "2003", start: function () { return `${this.make} school was founded in ${this.year}` }};
+      logToPage(school.start(), 'output-objects');
+      let social = { make: "WhatsApp", model: "meta", year: "2019", start: function() { return `${this.make} social media was launched in ${this.year}` }};
+      logToPage(social.start(), 'output-objects');
+      let bank = { make: "Central", model: "Access Bank", year: "2020", start: function() { return `${this.make} bank of nigeria started operating in ${this.year}` }};
+      logToPage(bank.start(), 'output-objects');
+
+      // --- Section 2: Constructor Functions & Prototypes ---
+      const codeConstructors = `
+function Person(name, age) {
+  this.name = name 
+  this.age = age 
+}
+let manager = new Person("Manager DOE", 10);
+logToPage(manager.name, 'output-constructors');
+
+function Animal(type) {
+  this.type = type
+}
+Animal.prototype.speak = function () {
+  return \`\${this.type} makes a sound\`
+}
+Array.prototype.manager = function () {
+  return \`custom method \${this}\`
+}
+let myArray = [1,2,3]
+logToPage(myArray.manager(), 'output-constructors');
+let myNewArray = [1,2,3,4,5,6]
+logToPage(myNewArray.manager(), 'output-constructors');
+      `;
+      displayCode(codeConstructors, 'code-constructors');
+
+      function Person(name, age) { this.name = name; this.age = age; }
+      let manager = new Person("Manager DOE", 10);
+      logToPage(manager.name, 'output-constructors');
+      function Animal(type) { this.type = type; }
+      Animal.prototype.speak = function () { return `${this.type} makes a sound`; }
+      Array.prototype.manager = function () { return `custom method ${this}`; }
+      let myArray = [1,2,3];
+      logToPage(myArray.manager(), 'output-constructors');
+      let myNewArray = [1,2,3,4,5,6];
+      logToPage(myNewArray.manager(), 'output-constructors');
+
+      // --- Section 3: Inheritance ---
+      const codeInheritance = `
+class Vehicle {
+  constructor(make, model) {
+    this.make = make
+    this.model = model
+  }
+  start () {
+    return \`\${this.model} is a car from \${this.make}\`
+  }
+}
+class Car extends Vehicle {
+  drive() {
+    return \`\${this.make}: This is an inheritance example\`
+  }
+}
+let myCar = new Car("Toyota", "Lexus");
+logToPage(myCar.start(), 'output-inheritance');
+logToPage(myCar.drive(), 'output-inheritance');
+let vehOne = new Vehicle("Toyota", "Corolla");
+logToPage(vehOne.make, 'output-inheritance');
+logToPage(vehOne.model, 'output-inheritance');
+      `;
+      displayCode(codeInheritance, 'code-inheritance');
+
+      class Vehicle { constructor(make, model) { this.make = make; this.model = model; } start () { return `${this.model} is a car from ${this.make}`; } }
+      class Car extends Vehicle { drive() { return `${this.make}: This is an inheritance example`; } }
+      let myCar = new Car("Toyota", "Lexus");
+      logToPage(myCar.start(), 'output-inheritance');
+      logToPage(myCar.drive(), 'output-inheritance');
+      let vehOne = new Vehicle("Toyota", "Corolla");
+      logToPage(vehOne.make, 'output-inheritance');
+      logToPage(vehOne.model, 'output-inheritance');
+
+      // --- Section 4: Encapsulation ---
+      const codeEncapsulation = `
+class BankAccount {
+  #balance = 0;
+  deposit (amount) {
+    this.#balance += amount;
+    return this.#balance;
+  }
+  getBalance () {
+    return \`\${this.#balance}\`;
+  }
+}
+let account = new BankAccount();
+logToPage('Initial balance: ' + account.getBalance(), 'output-encapsulation');
+account.deposit(500);
+logToPage('Balance after deposit: ' + account.getBalance(), 'output-encapsulation');
+      `;
+      displayCode(codeEncapsulation, 'code-encapsulation');
+
+      class BankAccount { #balance = 0; deposit (amount) { this.#balance += amount; return this.#balance; } getBalance () { return `${this.#balance}`; } }
+      let account = new BankAccount();
+      logToPage('Initial balance: ' + account.getBalance(), 'output-encapsulation');
+      account.deposit(500);
+      logToPage('Balance after deposit: ' + account.getBalance(), 'output-encapsulation');
+
+      // --- Section 5: Abstraction ---
+      const codeAbstraction = `
+class coffeeMachine {
+  start() {
+    return \`Starting the machine...\`;
+  }
+  brewCoffee() {
+    return \`Brewing coffee\`;
+  }
+  pressStartButton() {
+    let msgone = this.start();
+    let msgTwo = this.brewCoffee();
+    return \`\${msgone} \${msgTwo}\`;
+  }
+}
+let myMachine = new coffeeMachine();
+logToPage(myMachine.start(), 'output-abstraction');
+logToPage(myMachine.brewCoffee(), 'output-abstraction');
+logToPage(myMachine.pressStartButton(), 'output-abstraction');
+      `;
+      displayCode(codeAbstraction, 'code-abstraction');
+
+      class coffeeMachine { start() { return `Starting the machine...`; } brewCoffee() { return `Brewing coffee`; } pressStartButton() { let msgone = this.start(); let msgTwo = this.brewCoffee(); return `${msgone} ${msgTwo}`; } }
+      let myMachine = new coffeeMachine();
+      logToPage(myMachine.start(), 'output-abstraction');
+      logToPage(myMachine.brewCoffee(), 'output-abstraction');
+      logToPage(myMachine.pressStartButton(), 'output-abstraction');
+
+      // --- Section 6: Polymorphism ---
+      const codePolymorphism = `
+class Bird {
+  fly() {
+    return \`Flying...\`;
+  }
+}
+class Penguin extends Bird {
+  fly() {
+    return \`Penguin can't fly\`;
+  }
+}
+let bird = new Bird();
+let penguin = new Penguin();
+logToPage(bird.fly(), 'output-polymorphism');
+logToPage(penguin.fly(), 'output-polymorphism');
+      `;
+      displayCode(codePolymorphism, 'code-polymorphism');
+
+      class Bird { fly() { return `Flying...`; } }
+      class Penguin extends Bird { fly() { return `Penguin can't fly`; } }
+      let bird = new Bird();
+      let penguin = new Penguin();
+      logToPage(bird.fly(), 'output-polymorphism');
+      logToPage(penguin.fly(), 'output-polymorphism');
+      
+      // --- Section 7: Static Methods ---
+      const codeStatic = `
+class calculator {
+  static add(a,b) {
+    return a+b;
+  }
+}
+logToPage(\`Static method result: \${calculator.add(2,3)}\`, 'output-static');
+      `;
+      displayCode(codeStatic, 'code-static');
+      
+      class calculator { static add(a,b) { return a+b; } }
+      logToPage(`Static method result: ${calculator.add(2,3)}`, 'output-static');
+
+      // --- Section 8: Getters and Setters ---
+      const codeGettersSetters = `
+class Employee {
+  #salary;
+  constructor(name, salary) {
+    if (salary < 0) {
+      // throw new Error("salary cannot be negative");
+      console.error("Invalid salary in constructor");
+      return;
+    }
+    this.name = name;
+    this.#salary = salary;
+  }
+  get salary() {
+    return \`You're not allowed to directly access salary: \${this.#salary}\`;
+  }
+  set salary(value) {
+    if (value < 0) {
+      console.error("Invalid Salary. Cannot be negative."); 
+    } else {
+      this.#salary = value;
+    }
+  }
+}
+let emp = new Employee("Alice", 5000);
+logToPage(emp.salary, 'output-getters-setters');
+logToPage('Attempting to set new salary to 6000...', 'output-getters-setters');
+emp.salary = 6000;
+logToPage('New salary value (via getter): ' + emp.salary, 'output-getters-setters');
+logToPage('Attempting to set invalid salary to -100...', 'output-getters-setters');
+emp.salary = -100;
+      `;
+      displayCode(codeGettersSetters, 'code-getters-setters');
+
+      class Employee { #salary; constructor(name, salary) { if (salary < 0) { console.error("Invalid salary in constructor"); return; } this.name = name; this.#salary = salary; } get salary() { return `You're not allowed to directly access salary: ${this.#salary}`; } set salary(value) { if (value < 0) { logToPage('Invalid Salary. Cannot be negative.', 'output-getters-setters'); } else { this.#salary = value; } } }
+      let emp = new Employee("Alice", 5000);
+      logToPage(emp.salary, 'output-getters-setters');
+      logToPage('Attempting to set new salary to 6000...', 'output-getters-setters');
+      emp.salary = 6000;
+      logToPage('New salary value (via getter): ' + emp.salary, 'output-getters-setters');
+      logToPage('Attempting to set invalid salary to -100...', 'output-getters-setters');
+      emp.salary = -100;
+    };
+  </script>
+</body>
+</html>
